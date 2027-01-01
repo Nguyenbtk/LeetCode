@@ -1,13 +1,11 @@
-# Write your MySQL query statement below
 SELECT
     name
 FROM (
     SELECT
-        managerId,
-        COUNT(*) AS no_of_direct
-    FROM employee
-GROUP BY managerId
-) AS mId
-INNER JOIN employee emp
-ON mId.managerId = emp.id
-WHERE no_of_direct >=5
+        managerId
+    FROM employee e
+    GROUP BY managerId
+    HAVING COUNT(*) >=5
+) AS e1
+INNER JOIN employee e2
+ON e1.managerId = e2.id
